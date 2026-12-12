@@ -82,7 +82,7 @@ pub fn pod_frame(velocity: Vec2, frames: NonZeroU16) -> u16 {
     let towards = velocity * 100.0;
     let angle = i32::from(intercept_angle(Vec2::ZERO, towards));
     let frame = angle * i32::from(frames.get()) / 360;
-    u16::try_from(frame).unwrap_or(0) % frames.get()
+    u16::try_from(frame).unwrap_or(0) % frames
 }
 
 /// The escape pods adrift, by slot (see the module docs).

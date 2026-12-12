@@ -47,7 +47,7 @@ pub fn draw_asteroids(list: &mut DrawList, asteroids: &[AsteroidShown], looks: &
     for shown in asteroids {
         match looks.asteroid_sheet(shown.kind) {
             Some(sheet) => {
-                let frame = shown.frame % sheet.frames.get();
+                let frame = shown.frame % sheet.frames;
                 let image = sheet.image.frame(frame);
                 let cut = BoxCut::of(list.world_clip(), shown.at, sheet.edge());
                 let look = (Color::WHITE, Blend::Normal, Some(shown.colorize));

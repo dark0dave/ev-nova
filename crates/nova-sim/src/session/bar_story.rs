@@ -55,7 +55,7 @@ impl Session {
                 Scene::Offer(mission) => {
                     let record = self.statics.storylines.missions.get(&mission);
                     BarScene::Offer {
-                        title: record.map(|r| r.title.clone()).unwrap_or_default(),
+                        title: record.map_or_default(|r| r.title.clone()),
                         giver: record
                             .and_then(|r| r.offer.as_ref())
                             .and_then(|offer| offer.giver.clone()),

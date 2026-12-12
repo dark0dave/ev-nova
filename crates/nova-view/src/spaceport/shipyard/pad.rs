@@ -42,8 +42,7 @@ pub(in crate::spaceport) fn grid_cells(
 ) -> Vec<(usize, Bounds)> {
     dialog
         .and_then(|dialog| dialog.item_bounds(GRID_ITEM))
-        .map(|area| grid.cells().shown(area, count))
-        .unwrap_or_default()
+        .map_or_default(|area| grid.cells().shown(area, count))
 }
 
 /// Gives `dialog` `cells` in place of the grid's item, and leaves the

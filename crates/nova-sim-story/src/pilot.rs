@@ -805,8 +805,7 @@ pub fn class_name(records: &[ShipRecord], ship: ShipId) -> String {
     records
         .iter()
         .find(|record| record.id == ship)
-        .map(|record| record.name.clone())
-        .unwrap_or_default()
+        .map_or_default(|record| record.name.clone())
 }
 
 /// Ship `ship`'s default items from `catalog`, each with how many: repeated

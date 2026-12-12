@@ -56,7 +56,7 @@ impl<D: ?Sized> FlightDesk<'_, D> {
     fn galaxy_stellars(&self, system: SystemId) -> Vec<Place<StellarId>> {
         self.galaxy
             .system(system)
-            .map(|system| {
+            .map_or_default(|system| {
                 system
                     .entry
                     .stellars
@@ -67,7 +67,6 @@ impl<D: ?Sized> FlightDesk<'_, D> {
                     })
                     .collect()
             })
-            .unwrap_or_default()
     }
 }
 

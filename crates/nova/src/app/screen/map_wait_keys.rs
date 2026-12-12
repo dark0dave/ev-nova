@@ -88,8 +88,7 @@ impl AppScreen {
         let replay = self
             .flight
             .as_mut()
-            .map(FlightView::take_map_replay)
-            .unwrap_or_default();
+            .map_or_default(FlightView::take_map_replay);
         self.ahead_of_held_chords(|screen| screen.replay_wait_keys(replay));
     }
 

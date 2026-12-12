@@ -497,8 +497,7 @@ impl<C: SystemCatalog + ShipSprites + CombatLooks + StatusBars, S: FlightSim> Fl
         let lines = report
             .steps
             .last_mut()
-            .map(|run| std::mem::take(&mut run.second_pass_lines))
-            .unwrap_or_default();
+            .map_or_default(|run| std::mem::take(&mut run.second_pass_lines));
         self.step_report = report;
         self.relay_comm_and_quotes(&notes, quotes);
         self.refresh_frame();

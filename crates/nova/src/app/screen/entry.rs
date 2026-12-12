@@ -427,8 +427,7 @@ impl AppScreen {
         let held = self
             .entry
             .as_mut()
-            .map(|entering| entering.core.handed_over())
-            .unwrap_or_default();
+            .map_or_default(|entering| entering.core.handed_over());
         self.replay_entry(held);
     }
 

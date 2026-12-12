@@ -5587,7 +5587,7 @@ impl Session {
     /// `plunder_ammo` module).
     fn prize(&self, npc: &Npc) -> Prize {
         let record = self.statics.ship_record(npc.ship);
-        let fields = record.map(|record| record.fields).unwrap_or_default();
+        let fields = record.map_or_default(|record| record.fields);
         let carried: Vec<crate::combat::weapon::WeaponSpec> = self
             .ship
             .fit

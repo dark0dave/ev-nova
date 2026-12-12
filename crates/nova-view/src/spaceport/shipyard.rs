@@ -1346,8 +1346,7 @@ impl ShipyardScreen {
         let unclaimed = self
             .offering
             .as_mut()
-            .map(VenueOffers::take_unclaimed)
-            .unwrap_or_default();
+            .map_or_default(VenueOffers::take_unclaimed);
         for input in &unclaimed {
             self.input(input);
         }

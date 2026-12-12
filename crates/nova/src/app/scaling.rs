@@ -101,8 +101,7 @@ impl<S: ImageSource, C: Screen> App<S, C> {
         let settings = self
             .settings
             .as_ref()
-            .map(GameKeeper::settings)
-            .unwrap_or_default();
+            .map_or_default(GameKeeper::settings);
         self.renderer.set_render_scale(settings.render_scale);
         let stored = settings.frame_upscaler;
         let list = Scaling::list(&listed(&gpu.upscalers()));

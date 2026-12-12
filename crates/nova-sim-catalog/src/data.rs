@@ -614,8 +614,7 @@ impl PilotCatalog for GameData {
                     let name = stellar
                         .ok()?
                         .name
-                        .map(|name| nova_data::shown_name(name).to_owned())
-                        .unwrap_or_default();
+                        .map_or_default(|name| nova_data::shown_name(name).to_owned());
                     Some((StellarId(id), name))
                 })
                 .collect(),
@@ -625,8 +624,7 @@ impl PilotCatalog for GameData {
                     let name = system
                         .ok()?
                         .name
-                        .map(|name| nova_data::shown_name(name).to_owned())
-                        .unwrap_or_default();
+                        .map_or_default(|name| nova_data::shown_name(name).to_owned());
                     Some((SystemId(id), name))
                 })
                 .collect(),
@@ -649,8 +647,7 @@ impl PilotCatalog for GameData {
                     place: (stellar.record.x_pos, stellar.record.y_pos),
                     name: stellar
                         .name
-                        .map(shown_resource_name)
-                        .unwrap_or_default()
+                        .map_or_default(shown_resource_name)
                         .to_owned(),
                 })
             })
@@ -1040,7 +1037,7 @@ impl TrafficCatalog for GameData {
                     .collect();
                 Some(PersonRecord {
                     id: PersonId(id),
-                    name: person.name.map(person_name).unwrap_or_default(),
+                    name: person.name.map_or_default(person_name),
                     link_syst: record.link_syst,
                     govt: record.govt,
                     ai_type: record.ai_type,

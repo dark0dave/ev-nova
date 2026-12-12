@@ -44,7 +44,7 @@ pub fn type_component(ty: ResType) -> String {
 /// unique, so the name need not be.
 #[must_use]
 pub fn file_stem(id: i16, name: Option<&str>) -> String {
-    let name = name.map(sanitise).unwrap_or_default();
+    let name = name.map_or_default(sanitise);
     if name.is_empty() {
         id.to_string()
     } else {

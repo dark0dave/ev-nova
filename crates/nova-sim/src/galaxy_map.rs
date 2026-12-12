@@ -318,8 +318,7 @@ pub fn draw_map(
         current,
         gate_arrows: state
             .hypergate
-            .map(<[SystemId]>::to_vec)
-            .unwrap_or_default(),
+            .map_or_default(<[SystemId]>::to_vec),
         named,
         lanes,
         closed_lanes,

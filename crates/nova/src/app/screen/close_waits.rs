@@ -40,8 +40,7 @@ impl AppScreen {
         let replay = self
             .spaceport
             .as_mut()
-            .map(SpaceportView::take_wait_replay)
-            .unwrap_or_default();
+            .map_or_default(SpaceportView::take_wait_replay);
         self.replay_wait_keys(replay);
     }
 

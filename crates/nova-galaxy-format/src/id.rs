@@ -128,7 +128,9 @@ checked_text!(
     PointRef,
     "a jump point written system-id/point-id",
     format!("^{KEBAB}/{KEBAB}$"),
-    |s: &str| s.split_once('/').is_some_and(|(a, b)| is_kebab(a) && is_kebab(b))
+    |s: &str| s
+        .split_once('/')
+        .is_some_and(|(a, b)| is_kebab(a) && is_kebab(b))
 );
 
 impl PointRef {
@@ -260,7 +262,9 @@ checked_text!(
     "a web address starting https:// or http://",
     "^https?://[^\\s]+$",
     |s: &str| {
-        let rest = s.strip_prefix("https://").or_else(|| s.strip_prefix("http://"));
+        let rest = s
+            .strip_prefix("https://")
+            .or_else(|| s.strip_prefix("http://"));
         rest.is_some_and(|r| !r.is_empty() && !r.contains(char::is_whitespace))
     }
 );
@@ -283,7 +287,9 @@ checked_text!(
     "a media file path under media/export/ or media/source/ (letters, digits, `.`, `_` and `-`)",
     "^media/(export|source)(/[A-Za-z0-9._-]+)+$",
     |s: &str| {
-        let rest = s.strip_prefix("media/export/").or_else(|| s.strip_prefix("media/source/"));
+        let rest = s
+            .strip_prefix("media/export/")
+            .or_else(|| s.strip_prefix("media/source/"));
         rest.is_some_and(|r| r.split('/').all(is_file_name))
     }
 );
@@ -294,8 +300,7 @@ impl MediaPath {
     pub fn extension(&self) -> String {
         let name = self.0.rsplit('/').next().unwrap_or_default();
         name.rsplit_once('.')
-            .map(|(_, ext)| ext.to_ascii_lowercase())
-            .unwrap_or_default()
+            .map_or_default(|(_, ext)| ext.to_ascii_lowercase())
     }
 
     /// Whether it is under `media/export/`.

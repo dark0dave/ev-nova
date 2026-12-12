@@ -1302,8 +1302,7 @@ impl Session {
         chance: &mut dyn Chance,
     ) -> String {
         self.run.loaded_movie = raw.and(movie).cloned();
-        raw.map(|raw| self.take_in(TextSource::Desc, raw, chance))
-            .unwrap_or_default()
+        raw.map_or_default(|raw| self.take_in(TextSource::Desc, raw, chance))
     }
 
     /// The after-movie a `STR#` text plays once it closes, as
@@ -1353,8 +1352,7 @@ impl Session {
             .pilot
             .missions
             .get(slot)
-            .map(MissionValues::active)
-            .unwrap_or_default();
+            .map_or_default(MissionValues::active);
         let context = self.tag_context(Some(values), Some(slot), rank_govts);
         text_tags::expand(text, &context, self)
     }

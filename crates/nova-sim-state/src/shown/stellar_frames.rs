@@ -139,7 +139,7 @@ impl StellarFrames {
     ) {
         match self.advance(gain, data, destroyed, counted, chance) {
             None => self.shown = 0,
-            Some(true) => self.shown = self.current % drawn.get(),
+            Some(true) => self.shown = self.current % drawn,
             Some(false) => {}
         }
     }
@@ -279,7 +279,7 @@ impl StellarFrames {
         self.shown = if type_zero {
             0
         } else {
-            self.current % drawn.get()
+            self.current % drawn
         };
     }
 }
