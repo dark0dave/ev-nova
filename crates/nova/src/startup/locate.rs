@@ -66,7 +66,10 @@ impl DataSource for DiskData {
     type Data = GameData;
 
     fn open(&self, dir: &Path) -> Opened<GameData> {
-        classify(GameData::open(dir, None))
+        let plugin_folder = dir.parent().map(|parent| parent.join("Nova Plug-ins"));
+        let plugins = plugin_folder.filter(|path| path.is_dir());
+
+        classify(GameData::open(dir, plugins.as_deref()))
     }
 
     fn has_entry(&self, dir: &Path, name: &str) -> bool {

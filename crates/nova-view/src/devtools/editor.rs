@@ -90,8 +90,7 @@ fn name_of<Id: PartialEq + Copy>(places: &[Place<Id>], id: Id) -> String {
     places
         .iter()
         .find(|place| place.id == id)
-        .map(|place| place.name.clone())
-        .unwrap_or_default()
+        .map_or_default(|place| place.name.clone())
 }
 
 /// How a date draft is written.
@@ -148,7 +147,7 @@ impl PilotEditor {
 
     /// A line about the pilot flying, or none when there is none.
     fn line(&self, write: impl FnOnce(&PilotSheet) -> String) -> String {
-        self.sheet.as_ref().map(write).unwrap_or_default()
+        self.sheet.as_ref().map_or_default(write)
     }
 
     /// The cash, e.g. "Credits 12345".

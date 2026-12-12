@@ -169,7 +169,7 @@ impl SceneStellar {
         let sheet = self.drawn()?.as_ref().ok()?;
         let frame = self
             .reported
-            .map_or(self.frames.shown(), |frame| frame % sheet.frames.get());
+            .map_or(self.frames.shown(), |frame| frame % sheet.frames);
         let size = (sheet.frame_width as f32, sheet.frame_height as f32);
         Some((sheet.image.frame(frame), size))
     }

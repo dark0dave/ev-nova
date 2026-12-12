@@ -59,8 +59,7 @@ impl AppScreen {
             let queued = self
                 .flight
                 .as_mut()
-                .map(nova_view::flight::FlightView::take_touch_controls)
-                .unwrap_or_default();
+                .map_or_default(nova_view::flight::FlightView::take_touch_controls);
             if queued.is_empty() {
                 return action;
             }

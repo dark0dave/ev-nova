@@ -60,7 +60,7 @@ pub fn draw_boxes(list: &mut DrawList, boxes: &[BoxShown], looks: &Looks) {
     for shown in boxes {
         match looks.box_sheet(shown.graphic) {
             Some(sheet) => {
-                let frame = shown.frame % sheet.frames.get();
+                let frame = shown.frame % sheet.frames;
                 let image = sheet.image.frame(frame);
                 let cut = BoxCut::of(list.world_clip(), shown.at, sheet.edge());
                 let look = (fade_tint(shown.fade), Blend::Normal, Some(shown.colorize));

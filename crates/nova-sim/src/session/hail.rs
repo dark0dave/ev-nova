@@ -499,8 +499,7 @@ impl Session {
             comm_name: self
                 .statics
                 .ship_record(npc.ship)
-                .map(|record| record.comm_name.clone())
-                .unwrap_or_default(),
+                .map_or_default(|record| record.comm_name.clone()),
             govt_name: npc
                 .govt
                 .and_then(|govt| self.statics.govts.get(govt))
@@ -804,8 +803,7 @@ impl Space {
             from,
             comm_name: statics
                 .ship_record(ship)
-                .map(|record| record.comm_name.clone())
-                .unwrap_or_default(),
+                .map_or_default(|record| record.comm_name.clone()),
             ship_name: pilot.ship_name().unwrap_or_default().to_owned(),
             done,
         };

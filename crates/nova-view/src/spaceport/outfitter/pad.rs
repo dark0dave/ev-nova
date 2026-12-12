@@ -43,8 +43,7 @@ impl OutfitterScreen {
     fn pad_cells(&self) -> Vec<(usize, crate::geometry::Bounds)> {
         self.dialog()
             .and_then(|dialog| dialog.item_bounds(GRID_ITEM))
-            .map(|grid| self.grid.shown(grid, self.outfitter.rows.len()))
-            .unwrap_or_default()
+            .map_or_default(|grid| self.grid.shown(grid, self.outfitter.rows.len()))
     }
 
     /// Gives the dialog the grid's cells as they stand now, and leaves

@@ -255,7 +255,7 @@ impl Space {
                     && now.frozen
                     && !was.frozen
                 {
-                    kept.frames.hold(frame % drawn.get());
+                    kept.frames.hold(frame % drawn);
                 }
             }
             kept.look = Some(now);

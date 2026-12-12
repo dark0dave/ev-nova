@@ -186,8 +186,7 @@ impl Session {
         let name = fleet
             .and_then(|fleet| fleet.govt)
             .and_then(|govt| self.statics.govts.get(govt))
-            .map(|record| record.medium_name.clone())
-            .unwrap_or_default();
+            .map_or_default(|record| record.medium_name.clone());
         let mut clock = self.clock_here();
         let event = reinforcements::tick(&mut clock, fleet, !name.is_empty(), self.speed_mult());
         self.space.set_clock_here(&mut self.pilot, clock);

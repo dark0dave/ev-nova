@@ -314,8 +314,7 @@ impl Fullscreen {
             {
                 let on = monitor
                     .as_ref()
-                    .map(|name| format!(" ({name})"))
-                    .unwrap_or_default();
+                    .map_or_default(|name| format!(" ({name})"));
                 let warning = format!(
                     "nova: this monitor does not offer the saved display mode {}{on}; \
                      opening borderless fullscreen",

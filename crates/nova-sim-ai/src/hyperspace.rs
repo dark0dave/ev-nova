@@ -542,8 +542,7 @@ impl StarMap {
     pub fn neighbours(&self, id: SystemId) -> Vec<SystemId> {
         self.nodes
             .get(&id)
-            .map(|node| node.links.iter().copied().collect())
-            .unwrap_or_default()
+            .map_or_default(|node| node.links.iter().copied().collect())
     }
 
     /// The systems one jump from `id` reaches under `rule`, by ascending
@@ -556,8 +555,7 @@ impl StarMap {
     pub fn jumps(&self, id: SystemId, rule: HyperlinkRule) -> Vec<SystemId> {
         self.nodes
             .get(&id)
-            .map(|node| node.jumps(rule).iter().copied().collect())
-            .unwrap_or_default()
+            .map_or_default(|node| node.jumps(rule).iter().copied().collect())
     }
 
     /// The systems one jump from `id` reaches under `rule`, in the order a
@@ -573,8 +571,7 @@ impl StarMap {
             HyperlinkRule::Engine => self
                 .nodes
                 .get(&id)
-                .map(|node| node.ordered_jumps.clone())
-                .unwrap_or_default(),
+                .map_or_default(|node| node.ordered_jumps.clone()),
             HyperlinkRule::BothWays => self.neighbours(id),
         }
     }

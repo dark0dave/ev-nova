@@ -66,7 +66,7 @@ impl Session {
                 continue;
             }
             count += 1;
-            class = Some(record.map(|record| record.name.clone()).unwrap_or_default());
+            class = Some(record.map_or_default(|record| record.name.clone()));
         }
         let Some(class) = class else {
             return;

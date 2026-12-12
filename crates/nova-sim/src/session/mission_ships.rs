@@ -903,8 +903,7 @@ impl Session {
         };
         let dude_ships: Vec<ShipId> = catalog
             .dude(dude)
-            .map(|dude| dude.ships.iter().map(|&(ship, _)| ship).collect())
-            .unwrap_or_default();
+            .map_or_default(|dude| dude.ships.iter().map(|&(ship, _)| ship).collect());
         let swapped = swapped_ship_type(record.flags, &dude_ships, person_ship);
         self.setup.add_dudes(
             &self.statics,

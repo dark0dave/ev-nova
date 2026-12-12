@@ -2668,11 +2668,10 @@ impl SpaceportView {
         let unclaimed = self
             .missioning
             .as_mut()
-            .map(|missioning| {
+            .map_or_default(|missioning| {
                 missioning.landing.tick(dt, open_covered);
                 missioning.landing.take_unclaimed()
-            })
-            .unwrap_or_default();
+            });
         for input in &unclaimed {
             self.route_input(input);
         }
@@ -2698,12 +2697,11 @@ impl SpaceportView {
         let unclaimed = self
             .dialogs
             .as_mut()
-            .map(|dialogs| {
+            .map_or_default(|dialogs| {
                 let mut unclaimed = dialogs.take_unclaimed();
                 unclaimed.append(&mut dialogs.take_left());
                 unclaimed
-            })
-            .unwrap_or_default();
+            });
         for input in &unclaimed {
             self.input(input);
         }

@@ -289,7 +289,7 @@ impl ShipDraw<'_> {
         else {
             return None;
         };
-        let frame = turning(self.spec, self.sheet).index(set, self.heading) % layer.frames.get();
+        let frame = turning(self.spec, self.sheet).index(set, self.heading) % layer.frames;
         let look = self.hull_look(layer.eight_bit);
         let (tint, colorize, blend) = look.unwrap_or_else(|| self.hull_tint());
         let at = self.moved(place(layer.size()));
@@ -368,7 +368,7 @@ impl ShipDraw<'_> {
                 else {
                     return;
                 };
-                let frame = frame % layer.frames.get();
+                let frame = frame % layer.frames;
                 let image = layer.image.frame(frame);
                 let at = self.moved(place(layer.size()));
                 let cut = BoxCut::of(list.world_clip(), at, layer.edge());

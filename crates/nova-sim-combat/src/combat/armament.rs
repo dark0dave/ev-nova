@@ -1545,11 +1545,10 @@ impl Arsenal {
     pub fn hull(&self, ship: ShipId) -> HullSpec {
         self.hulls
             .get(&ship)
-            .map(|record| HullSpec {
+            .map_or_default(|record| HullSpec {
                 stock_reach: self.stock_reach(ship),
                 ..HullSpec::new(record)
             })
-            .unwrap_or_default()
     }
 
     /// The ship whose sprites ship type `ship` draws
