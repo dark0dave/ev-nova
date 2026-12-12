@@ -1,59 +1,16 @@
-amends "package://github.com/jdx/hk/releases/download/v2.4.0/hk@2.4.0#/Config.pkl"
-
-local ci = new Mapping<String, Step> {
-    ["mise_ci"] {
-        glob = List("**/*.rs", "**/Cargo.toml", "Cargo.lock", "mise.toml", "clippy.toml", ".config/nextest.toml", "third_party/**")
-        check = "mise run ci"
-        exclusive = true
-    }
-}
-
-local crates = List(
-    "nova",
-    "nova-appkit",
-    "nova-audio",
-    "nova-bundle",
-    "nova-data",
-    "nova-disasm",
-    "nova-dump",
-    "nova-flight",
-    "nova-galaxy-format",
-    "nova-galaxy-media",
-    "nova-ink",
-    "nova-metalfx",
-    "nova-movie",
-    "nova-render",
-    "nova-rsrc",
-    "nova-sim",
-    "nova-sim-ai",
-    "nova-sim-base",
-    "nova-sim-catalog",
-    "nova-sim-combat",
-    "nova-sim-frame",
-    "nova-sim-port",
-    "nova-sim-save",
-    "nova-sim-state",
-    "nova-sim-story",
-    "nova-view",
-    "nova-win32",
-    "nova-winres",
-)
-
-local tested = List(
-    "nova",
-    "nova-sim",
-    "nova-view",
-)
+amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
 
 local changed = new Mapping<String, Step | Group> {
-    ["fmt"] {
+    ["cargo-fmt"] {
         glob = List("**/*.rs")
-        check = "cargo fmt --workspace --check"
+        check = "cargo fmt --all --check"
+        fix = "cargo clippy --all --fix"
         exclusive = true
     }
-    ["fmt"] {
+    ["clippy-check"] {
         glob = List("**/*.rs")
-        check = "cargo clippy --workspace --check"
+        check = "cargo clippy --workspace --all-targets --locked -- -D warnings"
         exclusive = true
     }
     ["workspace"] {
@@ -66,8 +23,5 @@ local changed = new Mapping<String, Step | Group> {
 hooks {
     ["pre-commit"] {
         steps = changed
-    }
-    ["check"] {
-        steps = ci
     }
 }

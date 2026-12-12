@@ -216,7 +216,7 @@ impl HoverCursor {
         if !hovering {
             self.frame = 0;
         } else if self.clock >= self.stepped_at + FRAME_SIXTIETHS {
-            self.frame = (self.frame + 1) % frames.get();
+            self.frame = (self.frame + 1) % frames;
             self.stepped_at = self.clock;
         }
         if keyed || self.clock > self.moved_at + IDLE_SIXTIETHS {
@@ -235,7 +235,7 @@ impl HoverCursor {
         let (Some(at), Some(sheet)) = (self.shown_at(), looks.cursor_sheet()) else {
             return;
         };
-        let frame = self.frame % sheet.frames.get();
+        let frame = self.frame % sheet.frames;
         list.clipped(
             play_area,
             DrawCommand::Sprite {

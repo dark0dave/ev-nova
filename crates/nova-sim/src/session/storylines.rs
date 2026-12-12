@@ -349,8 +349,7 @@ pub(super) fn settle_outcome(
         out.room_refusals.push(RoomRefusal {
             mission: id.clone(),
             title: mission
-                .map(|mission| mission.title.clone())
-                .unwrap_or_default(),
+                .map_or_default(|mission| mission.title.clone()),
             cargo,
             tons,
             room: room.max(0),

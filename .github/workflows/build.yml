@@ -43,7 +43,9 @@ jobs:
       - name: Build
         if: runner.os != 'macOS'
         shell: bash
-        run: cargo build --release --locked -p nova -p nova-dump --target "${{ matrix.target }}"
+        run: |
+          set -euo pipefail
+          cargo build --release --locked -p nova -p nova-dump --target "${{ matrix.target }}"
       - name: Package (macOS)
         if: runner.os == 'macOS'
         shell: bash
@@ -54,13 +56,15 @@ jobs:
           APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
-        run: cargo run -p nova-bundle --locked -- dist
+        run: |
+          set -euo pipefail
+          cargo run -p nova-bundle --locked -- dist
       - name: Package
         if: runner.os != 'macOS'
         shell: bash
         run: |
           set -euo pipefail
-          dir=$(cargo run --quiet --locked -p nova-bundle --bin nova-site -- --archive-dir "${{ matrix.target }}")
+          dir="${{ matrix.target }}"
           file=$(cargo run --quiet --locked -p nova-bundle --bin nova-site -- --archive "${{ matrix.target }}")
           release="target/${{ matrix.target }}/release"
           mkdir -p "dist/$dir"
@@ -78,11 +82,9 @@ jobs:
           cp packaging/README.txt LICENSE "dist/$dir/"
           cp crates/nova-render/fonts/OFL.txt "dist/$dir/NotoSans-OFL.txt"
           cp crates/nova-render/fonts/NotoSerif-OFL.txt "dist/$dir/NotoSerif-OFL.txt"
-          cd dist
-          rm -rf "$dir"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist-${{ matrix.name }}
-          path: dist/*
+          path: dist/
           if-no-files-found: error
           retention-days: 90

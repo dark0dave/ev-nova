@@ -1,21 +1,12 @@
 [tools]
 rust = { version = "1.98.1", components = "rustfmt,clippy" }
 "cargo:cargo-mutants" = "27.1.0"
-hk = "2.4.0"
+hk = "2.14.0"
 cargo-deny = "0.19.9"
 
 [env]
-RDM_ROOT = "{{env.HOME | default(value=env.USERPROFILE | default(value=''))}}/Projects/rdm-atlas-repo"
 RDM_PROJECT = "ev-nova"
 CARGO_MUTANTS_JOBS = "2"
-
-[tasks.fmt]
-description = "Check formatting"
-run = "cargo fmt --all --check"
-
-[tasks.lint]
-description = "Clippy over every crate and target, warnings are errors"
-run = "cargo clippy --workspace --all-targets --locked -- -D warnings"
 
 [tasks.deny]
 description = "cargo-deny's bans over the default build's dependency graph (deny.toml); stale `wrappers` are errors"

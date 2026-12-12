@@ -76,7 +76,7 @@ impl KeyMap {
         self.overrides()
             .into_iter()
             .map(|(command, combo)| {
-                let text = combo.map(|combo| combo.to_string()).unwrap_or_default();
+                let text = combo.map_or_default(|combo| combo.to_string());
                 (command.name().to_owned(), text)
             })
             .collect()

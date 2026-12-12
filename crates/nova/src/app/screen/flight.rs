@@ -62,8 +62,7 @@ impl AppScreen {
         let shops = self
             .flight
             .as_mut()
-            .map(FlightView::shops)
-            .unwrap_or_default();
+            .map_or_default(FlightView::shops);
         if let Some(market) = shops.market {
             let trade = template(TRADE_DIALOG).map(|(template, _)| template);
             let quantity = template(QUANTITY_DIALOG).map(|(template, _)| template);

@@ -16,10 +16,9 @@ impl Session {
     /// missing one is empty, as [`Session::load_description`] leaves it.
     #[must_use]
     pub fn fresh_description(raw: Option<&str>) -> String {
-        raw.map(|raw| {
+        raw.map_or_default(|raw| {
             text_parse::conditional_text(raw, Gate::FRESH.pilot, text_parse::ParseRules::default())
         })
-        .unwrap_or_default()
     }
 }
 

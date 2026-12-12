@@ -730,8 +730,7 @@ impl Dialog {
     pub fn take_replay(&mut self) -> Vec<Input> {
         self.held_keys
             .as_mut()
-            .map(|keys| keys.take_replay())
-            .unwrap_or_default()
+            .map_or_default(|keys| keys.take_replay())
     }
 
     /// The press is over: its keys, and `then` after them, are the replay.

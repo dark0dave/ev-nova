@@ -164,8 +164,7 @@ impl Chart {
                 statics
                     .govts
                     .get(govt)
-                    .map(|record| record.name.clone())
-                    .unwrap_or_default()
+                    .map_or_default(|record| record.name.clone())
             }),
             asteroids: statics
                 .stored_field(

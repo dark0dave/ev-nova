@@ -268,7 +268,7 @@ impl FrameSpec {
         } else {
             0
         };
-        frame % frames.get()
+        frame % frames
     }
 }
 

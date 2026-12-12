@@ -309,8 +309,7 @@ impl Entry {
     pub fn take_sounds(&mut self) -> Vec<UiSound> {
         self.intro
             .as_mut()
-            .map(Intro::take_sounds)
-            .unwrap_or_default()
+            .map_or_default(Intro::take_sounds)
     }
 
     /// The scene: the main menu through the fade out, the intro's

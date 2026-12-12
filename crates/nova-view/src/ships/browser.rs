@@ -215,7 +215,7 @@ impl<C: ShipCatalog> ShipBrowser<C> {
                 let lights = lights_level(&ship.blink, tick, &self.blink_rolls).map(lights_tint);
                 for (layer, tint) in [(&ship.glow, Some(Color::WHITE)), (&ship.lights, lights)] {
                     if let (Some(Ok(layer)), Some(tint)) = (layer, tint) {
-                        let frame = frame % layer.frames.get();
+                        let frame = frame % layer.frames;
                         list.or_sprite(layer.image.frame(frame), SHIP_CENTER, tint);
                     }
                 }
@@ -349,8 +349,7 @@ impl<C: ShipCatalog> Screen for ShipBrowser<C> {
                 .map(|command| name_read(&self.keys, command, Spelling::Bound)),
             "/",
         )
-        .map(|keys| format!(" - {keys} to browse"))
-        .unwrap_or_default();
+        .map_or_default(|keys| format!(" - {keys} to browse"));
         list.text(
             format!(
                 "Ship {} of {} (shïp {}){browse}",

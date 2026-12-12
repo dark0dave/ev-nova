@@ -659,8 +659,7 @@ pub fn expand_before_any_pilot(text: &str, ships: &(impl PilotCatalog + ?Sized))
         .ships()
         .into_iter()
         .find(|ship| ship.id == ShipId(128))
-        .map(|ship| ship.name)
-        .unwrap_or_default();
+        .map_or_default(|ship| ship.name);
     let context = TagContext {
         pilot: "",
         nickname: "",
